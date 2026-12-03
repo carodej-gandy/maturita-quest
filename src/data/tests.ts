@@ -1,7 +1,6 @@
 // Sekce Testy: školní testy, na které se zrovna učím. Nový test = nový datový soubor + řádek sem (nejnovější nahoru).
 import type { Topic } from '../types';
 import { testDas } from './test-das';
-import { testDhcp } from './test-dhcp';
 
 export interface SchoolTest {
   id: string;
@@ -13,7 +12,6 @@ export interface SchoolTest {
 }
 
 export const SCHOOL_TESTS: SchoolTest[] = [
-  { id: 'dhcp', title: 'DHCP', date: '2026-12-03', note: 'DAS – podle školního podkladu DHCP2.docx', topics: testDhcp },
   { id: 'das', title: 'Maturita DAS – otázky 1–20', date: null, note: 'Od všeho něco, ať to stačí na trojku', topics: testDas },
 ];
 
