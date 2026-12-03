@@ -73,7 +73,9 @@ async function main() {
   const today = prague(new Date()).split(' ')[0];
   const messages = await api(`/channels/${await findChannel()}/messages?limit=50`);
   const found = new Map();
-  for (const t of messages.map(parseMessage).filter(Boolean)) {
+  const cards = messages.map(parseMessage).filter(Boolean);
+  console.log(`Karet testů v posledních ${messages.length} zprávách: ${cards.length}`);
+  for (const t of cards) {
     if (t.date >= today && !known.includes(`'${t.id}'`)) found.set(t.id, t);
   }
   for (const t of found.values()) {
