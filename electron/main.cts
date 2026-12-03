@@ -110,8 +110,11 @@ async function loadApp(target: BrowserWindow): Promise<void> {
   if (!REMOTE) return offline();
   try {
     // Časové razítko obejde mezipaměť, ať je hned vidět nový test po git push.
-    const timeout = new Promise<never>((_, reject) => setTimeout(() => reject(new Error('timeout')), 8000));
-    await Promise.race([target.loadURL(`${REMOTE}?t=${Date.now()}`), timeout]);
+    const url = `${REMOTE}?t=${Date.now()}`;
+    // Nejdřív ověřit, že web odpovídá OK (404 nebo výpadek GitHubu → offline verze, ne chybová stránka).
+    const check = await fetch(url, { signal: AbortSignal.timeout(8000) });
+    if (!check.ok) throw new Error(`HTTP ${check.status}`);
+    await target.loadURL(url);
     void saveOfflineCopy();
   } catch (error) {
     console.error('Web nedostupný, spouštím offline verzi', error);
