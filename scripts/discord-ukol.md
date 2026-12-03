@@ -4,7 +4,7 @@ Jsi v repozitáři Maturita Quest (offline appka na učení, React + TypeScript)
 
 ## Postup
 
-1. `npm ci` (s `ELECTRON_SKIP_BINARY_DOWNLOAD=1`), pak `node scripts/discord-testy.mjs`. Potřebuje proměnnou `DISCORD_TOKEN`; když chybí nebo Discord vrátí chybu, skonči a napiš proč.
+1. `npm ci` (s `ELECTRON_SKIP_BINARY_DOWNLOAD=1`), pak `NODE_USE_ENV_PROXY=1 node scripts/discord-testy.mjs` (v cloudu jde síť přes proxy). Potřebuje proměnnou `DISCORD_TOKEN`; když chybí nebo Discord vrátí chybu, skonči a napiš proč.
 2. Přečti `discord-testy.json`. Prázdné pole = žádný nový test → skonči bez commitu.
 3. Pro každý nový test vytvoř `src/data/test-<id>.ts`:
    - Vzor: `src/data/test-das.ts` (helpery `topic`, `mc`, `tf` z `./make`). `subject: 'pov'` pro odborné IT předměty (OPS, PSI, WEB, DAS → `'das'` u sítí), `group: 'Test <předmět> · <téma>'`, id témat `t<id>-01`, `t<id>-02`…
