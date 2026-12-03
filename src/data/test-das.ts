@@ -2,20 +2,22 @@
 // Od všeho něco, aby to stačilo na trojku; další látka je v test-das-more.ts. Otázky 12–13 a 14–15 jsou v seznamu spojené,
 // tady jsou rozdělené na dvě menší lekce.
 import { mc, tf, topic } from './make';
+import { DOC } from './test-das-doc';
 import { MORE } from './test-das-more';
 
 const t = (n: number, data: Omit<Parameters<typeof topic>[0], 'id' | 'subject' | 'group'>) => {
   // Rozšíření z test-das-more.ts se připojí na konec (otázky si tak nechají svá id).
   const more = MORE[n];
+  const doc = DOC[n];
   return topic({
     id: `tdas-${String(n).padStart(2, '0')}`,
     subject: 'das',
     group: `Test DAS · otázka ${n}`,
     ...data,
-    steps: [...(data.steps ?? []), ...more.steps],
-    extras: [...(data.extras ?? []), ...(more.extras ?? [])],
-    glossary: [...(data.glossary ?? []), ...more.glossary],
-    questions: [...data.questions, ...more.questions],
+    steps: [...(data.steps ?? []), ...more.steps, ...doc.steps],
+    extras: [...(data.extras ?? []), ...(more.extras ?? []), ...(doc.extras ?? [])],
+    glossary: [...(data.glossary ?? []), ...more.glossary, ...doc.glossary],
+    questions: [...data.questions, ...more.questions, ...doc.questions],
   });
 };
 
@@ -27,14 +29,14 @@ export const testDas = [
     steps: [
       '**Historie komunikace:** kouřové signály a bubny → **telegraf** (Morse, 1837) → **telefon** (Bell, 1876) → rádio → počítačové sítě.',
       '**1969 ARPANET** – první počítačová síť v USA, předchůdce internetu.',
-      '**1983** ARPANET přechází na **TCP/IP** – tím vzniká internet. **1991 WWW** (Tim Berners-Lee, CERN). ČR připojena **1992**.',
+      '**1983** ARPANET přechází na **TCP/IP** – tím vzniká internet. **WWW** (Tim Berners-Lee, CERN): návrh **1989**, zveřejněn **1991**. ČR připojena **1992**.',
       'Sítě změnily život: sociálně (sociální sítě), obchodně (e-shopy, práce z domova), politicky (rychlé zprávy) i osobně (chat, videohovory).',
       '**Konvergence**: dřív zvlášť síť pro telefon, TV a data, dnes **jedna IP síť** pro všechno (VoIP, IPTV, streaming).',
     ],
     points: [
       'Části sítě: **koncová zařízení**, **zprostředkující zařízení** (switch, router), **přenosová média** a **služby/protokoly**.',
       'Internet = **síť sítí** postavená na TCP/IP.',
-      'ARPANET 1969, TCP/IP 1983, WWW 1991.',
+      'ARPANET 1969, TCP/IP 1983, WWW 1989 (návrh) / 1991 (zveřejnění).',
       '**Konvergovaná síť** přenáší data, hlas i video po jedné infrastruktuře.',
     ],
     practice: 'Videohovor, Netflix i e-mail ti jdou jedním kabelem od poskytovatele – to je konvergence.',

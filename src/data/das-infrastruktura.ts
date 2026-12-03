@@ -260,6 +260,9 @@ export const dasInfrastruktura = [
       'Přidej **redundanci**: dva spoje, STP, EtherChannel, HSRP.',
       'Navrhni **adresní plán** (podsítě, VLAN) a **strukturovanou kabeláž** v rozvaděčích.',
       'Všechno **zdokumentuj**.',
+      '**Fixní switch** má daný počet portů (24 → 25. port = nový switch). **Modulární (šasi)** je skříň se sběrnicí a zdroji, do které se dokupují karty (48× RJ-45, 8× optika); má často dva zdroje vyměnitelné za běhu. Používá se v distribuci a jádru.',
+      'Přístupové switche často umí **PoE**, aby napájely IP telefony a AP po datovém kabelu.',
+      'Logický návrh: VLAN pro skupiny (učitelé, žáci, kamery), EtherChannel mezi switchi, OSPF s oblastmi a VLSM s rezervou na růst.',
     ],
     points: [
       'Hierarchický model: **access – distribution – core**.',
@@ -271,6 +274,7 @@ export const dasInfrastruktura = [
     trap: '**Collapsed core** = sloučené jádro a distribuce. Horizontální kabeláž má **90 m**, celý kanál 100 m.',
     extras: [
       { title: 'Vrstvy návrhu', rows: [['access', 'připojení uživatelů, VLAN, port security'], ['distribution', 'směrování mezi VLAN, filtrování'], ['core', 'rychlá páteř']] },
+      { title: 'Fixní × modulární HW', rows: [['fixní', 'pevný počet portů, levnější, access vrstva'], ['modulární (šasi)', 'dokupují se karty, dva zdroje, distribuce a core']] },
     ],
     glossary: [
       ['škálovatelnost', 'síť jde snadno rozšířit'],
@@ -278,6 +282,7 @@ export const dasInfrastruktura = [
       ['rozvaděč (rack)', 'skříň se switchi a patch panely'],
       ['patch panel', 'zakončení kabelů v racku'],
       ['strukturovaná kabeláž', 'jednotný systém rozvodů v budově'],
+      ['modulární switch', 'šasi, do kterého se dokupují karty s porty'],
     ],
     pairs: [
       ['access', 'připojuje koncová zařízení'],
@@ -303,6 +308,8 @@ export const dasInfrastruktura = [
       mc('Co zajistí redundance?', ['Síť funguje i po výpadku jednoho prvku', 'Vyšší cenu bez užitku', 'Šifrování dat', 'Víc IP adres'], 'Záloha spojů a zařízení.'),
       tf('Škálovatelný návrh umožní síť snadno rozšířit.', true, 'Přidáš další switch nebo VLAN bez přestavby.'),
       mc('Jak dlouhý smí být horizontální kabel od rozvaděče k zásuvce?', ['90 m', '10 m', '500 m', '100 km'], '90 m pevný kabel, s propojkami celkem 100 m.'),
+      mc('Co je výhoda modulárního switche?', ['Porty se rozšíří dokoupením karty', 'Je vždy nejlevnější', 'Nepotřebuje napájení', 'Nemá žádné porty'], 'Nemusíš vyhodit celý switch.'),
+      mc('Proč přístupové switche často umí PoE?', ['Napájí po kabelu IP telefony a AP', 'Zrychlí Wi-Fi', 'Šifrují provoz', 'Nahradí router'], 'Power over Ethernet.'),
     ],
   }),
   topic({
@@ -319,6 +326,11 @@ export const dasInfrastruktura = [
       'Přístup k vzduchu řídí **CSMA/CA**: nejdřív poslouchá, pak vysílá.',
       'AP přepošle data do kabelové sítě.',
       'Režim **infrastrukturní** (přes AP) × **ad-hoc** (zařízení přímo mezi sebou).',
+      '**Dělení podle dosahu:** **WPAN** (do 10 m, Bluetooth), **WLAN** (Wi-Fi), **WMAN** (město, WiMAX), **WWAN** (mobilní sítě 4G/5G, satelit).',
+      '**Autonomní AP** se nastavuje ručně (domácí router). **Lightweight AP (LAP)** si nastavení stáhne z **WLC** (WLAN Controller) – ve firmách, umožní plynulý roaming.',
+      '**Antény:** všesměrové (do místnosti) × směrové (spoj dvou budov). **MIMO** = víc antén naráz, vyšší rychlost a lepší příjem.',
+      '**Hledání sítě:** pasivní (AP vysílá SSID, klikneš na něj) × aktivní (klient sám volá název skryté sítě).',
+      '**Ověření:** **Personal (PSK)** = jedno heslo pro všechny; **Enterprise (802.1X + RADIUS)** = každý vlastní účet. **WPA3** používá **SAE**, takže slabé heslo z odchyceného handshaku nespočítáš. **Rogue AP** = falešný přístupový bod útočníka.',
     ],
     points: [
       'Pásma: **2,4 GHz** (delší dosah, víc rušení), **5 GHz** (rychlejší, kratší dosah), 6 GHz (Wi-Fi 6E).',
@@ -329,6 +341,7 @@ export const dasInfrastruktura = [
     practice: 'Pomalá Wi-Fi v paneláku? Sousedi na stejném kanálu – zkus 5 GHz nebo kanál 1, 6, 11.',
     trap: 'Skryté SSID **není** zabezpečení. **WEP** je prolomený a nepoužívá se.',
     extras: [
+      { title: 'Dosah bezdrátových sítí', rows: [['WPAN', 'do 10 m – Bluetooth'], ['WLAN', 'stovky m – Wi-Fi'], ['WMAN', 'město – WiMAX'], ['WWAN', 'svět – 4G/5G, satelit']] },
       { title: 'Standardy 802.11', rows: [['802.11b', '2,4 GHz, 11 Mb/s'], ['802.11a', '5 GHz, 54 Mb/s'], ['802.11g', '2,4 GHz, 54 Mb/s'], ['802.11n (Wi-Fi 4)', '2,4 i 5 GHz'], ['802.11ac (Wi-Fi 5)', '5 GHz'], ['802.11ax (Wi-Fi 6)', '2,4 / 5 / 6 GHz'], ['802.11be (Wi-Fi 7)', '2,4 / 5 / 6 GHz, nejnovější generace']] },
     ],
     glossary: [
@@ -338,6 +351,9 @@ export const dasInfrastruktura = [
       ['CSMA/CA', 'předcházení kolizím'],
       ['RADIUS', 'server, který ověřuje uživatele'],
       ['ad-hoc', 'přímé spojení bez AP'],
+      ['WLC', 'kontrolér, který řídí lightweight AP'],
+      ['MIMO', 'víc antén pro vysílání i příjem'],
+      ['SAE', 'bezpečné ověření hesla ve WPA3'],
     ],
     pairs: [
       ['SSID', 'název sítě'],
@@ -363,6 +379,10 @@ export const dasInfrastruktura = [
       mc('Které kanály v pásmu 2,4 GHz se nepřekrývají?', ['1, 6, 11', '1, 2, 3', '5, 6, 7', '2, 4, 8'], 'Mezi 1, 6 a 11 je dost místa; v ostatních trojicích se kanály překrývají a ruší.'),
       tf('Pásmo 5 GHz má obvykle kratší dosah než 2,4 GHz.', true, 'Vyšší frekvence hůř prochází zdmi.'),
       mc('Jak se jmenuje režim, kdy zařízení komunikují bez přístupového bodu?', ['Ad-hoc', 'Infrastrukturní', 'Trunk', 'NAT'], 'Ad-hoc = přímo mezi sebou.'),
+      mc('Odkud si lightweight AP stáhne nastavení?', ['Z WLC (WLAN Controller)', 'Z DNS serveru', 'Z mobilu', 'Z ISP'], 'Ve firmách se AP řídí centrálně.'),
+      mc('Který způsob přihlášení k Wi-Fi dá každému vlastní účet?', ['Enterprise (802.1X)', 'Personal (PSK)', 'WEP', 'Otevřená síť'], 'Po odchodu zaměstnance smažeš jen jeho účet.'),
+      mc('Do které skupiny patří Bluetooth?', ['WPAN', 'WLAN', 'WMAN', 'WWAN'], 'Osobní síť do 10 m.'),
+      mc('Co přináší WPA3 díky SAE?', ['Slabé heslo nejde spočítat z odchyceného handshaku', 'Delší dosah', 'Víc kanálů', 'Rychlejší AP'], 'Simultaneous Authentication of Equals.'),
     ],
   }),
   topic({
@@ -379,6 +399,10 @@ export const dasInfrastruktura = [
       'Poskytovatelé propojují pobočky i technologií **MPLS** (směrování podle štítků).',
       'Přes internet se dá vytvořit šifrovaný tunel **VPN**.',
       'Na hraně sítě běží **NAT**, aby privátní adresy mohly ven.',
+      '**Sériový × paralelní přenos:** paralelní posílá víc bitů naráz po víc drátech, na delší vzdálenost se rozjede časování a ruší se. Sériový (bit po bitu) jde do vysokých frekvencí – dnes standard (USB, PCIe, SATA, Ethernet).',
+      '**Pronajatá linka (point-to-point)** s protokolem **PPP**: bezpečná, garantovaná, drahá. **Frame Relay** = historická paketová WAN s virtuálními okruhy, nahradilo ji **MPLS**.',
+      '**VPN:** **remote-access** (zaměstnanec z domu přes VPN klienta) × **site-to-site** (trvalý tunel mezi routery dvou poboček).',
+      '**BGP** řídí internet mezi autonomními systémy. Je **path-vector**: vybírá cestu přes nejméně AS (AS path) a podle politiky operátora. **iBGP** uvnitř jednoho poskytovatele, **eBGP** mezi poskytovateli.',
     ],
     points: [
       '**WAN** spojuje LAN na velké vzdálenosti.',
@@ -389,6 +413,7 @@ export const dasInfrastruktura = [
     practice: 'Práce z domova přes VPN: jsi „uvnitř“ firemní sítě, i když sedíš v obýváku.',
     trap: '**Internet je veřejná WAN.** VPN není nový kabel – je to šifrovaný tunel po stávající síti.',
     extras: [
+      { title: 'VPN a BGP', rows: [['remote-access VPN', 'jeden uživatel z domu do firmy'], ['site-to-site VPN', 'trvalý tunel mezi pobočkami'], ['eBGP', 'mezi různými poskytovateli'], ['iBGP', 'uvnitř jednoho poskytovatele']] },
       { title: 'Technologie připojení', rows: [['DSL', 'po telefonní lince'], ['DOCSIS', 'po kabelové televizi'], ['FTTH', 'optika až do domu'], ['MPLS', 'přepínání podle štítků u poskytovatele'], ['VPN', 'šifrovaný tunel']] },
     ],
     glossary: [
@@ -397,6 +422,8 @@ export const dasInfrastruktura = [
       ['MPLS', 'Multiprotocol Label Switching'],
       ['last mile', 'poslední úsek k zákazníkovi'],
       ['DTE / DCE', 'zařízení zákazníka / zařízení linky'],
+      ['Frame Relay', 'starší paketová WAN s virtuálními okruhy'],
+      ['path-vector', 'BGP vybírá cestu podle seznamu AS'],
     ],
     pairs: [
       ['ISP', 'poskytovatel připojení'],
@@ -422,6 +449,10 @@ export const dasInfrastruktura = [
       mc('Která technologie posílá pakety podle štítků v síti poskytovatele?', ['MPLS', 'STP', 'ARP', 'HSRP'], 'MPLS = přepínání podle štítků (labels).'),
       tf('Internet je příkladem sítě WAN.', true, 'Je to největší (veřejná) WAN.'),
       mc('Který protokol se používá k navázání přípojky s přihlášením u DSL?', ['PPPoE', 'ICMP', 'OSPF', 'DHCP snooping'], 'PPPoE = PPP over Ethernet.'),
+      mc('Jak se jmenuje VPN, která trvale spojuje dvě pobočky?', ['Site-to-site', 'Remote-access', 'Ad-hoc', 'Point-to-multipoint'], 'Remote-access je pro jednoho uživatele.'),
+      mc('Jakým typem protokolu je BGP?', ['Path-vector', 'Link-state', 'Distance-vector', 'Hybridní EIGRP'], 'Vybírá cestu podle AS path.'),
+      mc('Proč se dnes přenáší hlavně sériově?', ['Paralelní přenos se na delší vzdálenost rozjede v časování', 'Sériový má víc drátů', 'Paralelní je moc rychlý', 'Kvůli Wi-Fi'], 'Proto USB, SATA i PCIe jsou sériové.'),
+      tf('eBGP propojuje různé poskytovatele (autonomní systémy).', true, 'iBGP běží uvnitř jednoho.'),
     ],
   }),
   topic({
@@ -438,6 +469,10 @@ export const dasInfrastruktura = [
       'Zabezpeč switche: port security, DHCP snooping, vypni nepoužité porty.',
       'Vzdálený přístup přes **VPN**.',
       'Aktualizuj, zálohuj a zaznamenávej, kdo co dělal (**AAA**).',
+      '**Pasivní útoky** jen poslouchají (sniffing, analýza provozu). **Aktivní** do sítě zasahují: malware, DoS/DDoS (i přes **botnet**), **MitM**, **spoofing** (falešná MAC/IP).',
+      '**Zásady uživatelů:** školení, neklikat na odkazy, nestrkat nalezené flashky, silná hesla, **2FA**.',
+      '**AAA:** **Authentication** (kdo jsi), **Authorization** (co smíš), **Accounting** (co jsi dělal – logy); typicky přes **RADIUS**. **ACL** na routeru propouští nebo zahazuje pakety podle pravidel.',
+      '**Monitoring:** **SNMP** – manager se ptá agentů na switchích (teplota, provoz); bezpečná je jen **SNMPv3** (šifruje). **SPAN** (port mirroring) kopíruje provoz portu na port s analyzátorem (Wireshark).',
     ],
     points: [
       '**Virus** se přichytí k souboru, **červ** se šíří sám; **trojský kůň** se tváří jako užitečný program.',
@@ -448,6 +483,7 @@ export const dasInfrastruktura = [
     practice: 'Odkaz „vaše zásilka čeká“, který chce heslo od banky = phishing. Neklikat.',
     trap: 'Virus potřebuje hostitele, červ ne. **IDS** útok jen ohlásí, **IPS** ho i zablokuje.',
     extras: [
+      { title: 'AAA a monitoring', rows: [['Authentication', 'kdo jsi'], ['Authorization', 'co smíš'], ['Accounting', 'co jsi dělal (logy)'], ['SNMPv3', 'sledování zařízení, šifrované'], ['SPAN', 'zrcadlení portu pro Wireshark']] },
       { title: 'Hrozby', rows: [['virus / červ', 'škodlivý kód (přichycený / samostatně se šířící)'], ['ransomware', 'zašifruje data a chce výkupné'], ['DDoS', 'zahlcení z mnoha počítačů'], ['man-in-the-middle', 'útočník poslouchá uprostřed']] },
     ],
     glossary: [
@@ -456,6 +492,8 @@ export const dasInfrastruktura = [
       ['IDS / IPS', 'detekce / prevence průniku'],
       ['AAA', 'ověření, oprávnění, záznam'],
       ['šifrování', 'čitelné jen se správným klíčem'],
+      ['SPAN', 'zrcadlení provozu portu'],
+      ['spoofing', 'falšování MAC nebo IP adresy'],
     ],
     pairs: [
       ['virus', 'přichytí se k souboru'],
@@ -481,6 +519,10 @@ export const dasInfrastruktura = [
       mc('Co znamená písmeno I v triádě CIA?', ['Integrita', 'Internet', 'Identita', 'Instalace'], 'Integrita = data nikdo nezměnil.'),
       tf('SSH je pro vzdálenou správu bezpečnější než Telnet.', true, 'SSH komunikaci šifruje.'),
       mc('Který systém škodlivý provoz nejen zjistí, ale i zablokuje?', ['IPS', 'IDS', 'DNS', 'NTP'], 'Intrusion Prevention System.'),
+      mc('Co znamená Accounting v AAA?', ['Záznam, co uživatel dělal', 'Ověření hesla', 'Přidělení práv', 'Šifrování disku'], 'Logy pro vyšetřování.'),
+      mc('Která verze SNMP šifruje data?', ['SNMPv3', 'SNMPv1', 'SNMPv2c', 'Žádná'], 'Starší verze posílají i heslo (community) v čitelné podobě.'),
+      mc('K čemu slouží SPAN na switchi?', ['Zkopíruje provoz portu na port s analyzátorem', 'Blokuje smyčky', 'Šifruje rámce', 'Přiděluje VLAN'], 'Port mirroring.'),
+      tf('Sniffing je pasivní útok.', true, 'Útočník jen poslouchá.'),
     ],
   }),
 ];

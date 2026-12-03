@@ -332,6 +332,10 @@ export const dasServices = [
       'Vzdálený přístup se nastavuje pod `line vty 0 4`.',
       '`end` tě vrátí a `copy running-config startup-config` konfiguraci **uloží**.',
       'Nápověda: `?`, doplnění příkazu klávesou **Tab**.',
+      '**Paměti:** **ROM** (bootstrap a nouzový **ROMMON**), **Flash** (soubor IOS), **NVRAM** (startup-config), **RAM** (running-config, po vypnutí zmizí).',
+      '**Záloha:** `copy running-config tftp:` – zeptá se na adresu TFTP serveru a jméno souboru.',
+      '**Obnova hesla:** restart → **Ctrl+Break** → ROMMON → `confreg 0x2142` (ignoruj startup-config) → restart → `copy startup-config running-config` → nové heslo → `config-register 0x2102` → uložit.',
+      '**Licence (IOS 15):** jeden **Universal Image**, funkce se odemykají licencí (**IP Base** základ, **Security** VPN a firewall, **UC** telefony).',
     ],
     points: [
       '`>` uživatelský, `#` privilegovaný, `(config)#` globální konfigurace.',
@@ -347,6 +351,7 @@ export const dasServices = [
       { title: 'Režimy', rows: [['Router>', 'uživatelský EXEC'], ['Router#', 'privilegovaný (enable)'], ['Router(config)#', 'globální (configure terminal)'], ['Router(config-if)#', 'rozhraní'], ['Router(config-line)#', 'konzole a VTY']] },
       { title: 'Časté příkazy', rows: [['hostname R1', 'jméno zařízení'], ['enable secret heslo', 'heslo privilegovaného režimu'], ['ip address 192.168.1.1 255.255.255.0', 'adresa rozhraní'], ['no shutdown', 'zapnutí rozhraní'], ['show ip interface brief', 'přehled rozhraní'], ['show running-config', 'aktuální konfigurace'], ['copy running-config startup-config', 'uložení']] },
       { title: 'Paměti', rows: [['RAM', 'running-config'], ['NVRAM', 'startup-config'], ['Flash', 'obraz IOS'], ['ROM', 'zavaděč']] },
+      { title: 'Obnova hesla', rows: [['0x2102', 'běžný konfigurační registr'], ['0x2142', 'start bez startup-config (bez hesel)'], ['Ctrl+Break', 'přeruší start → ROMMON'], ['copy start run', 'vrátí starou konfiguraci, pak změníš heslo']] },
       { title: 'Pomocníci v CLI', rows: [['?', 'nápověda (co se dá napsat dál)'], ['Tab', 'doplní příkaz'], ['mezerník / Enter', 'další stránka / další řádek'], ['Ctrl+Shift+6', 'přeruší běžící příkaz'], ['en, conf t, int g0/0/0', 'zkrácené tvary']] },
       { title: 'Zabezpečení a SSH', rows: [['banner motd "text"', 'varování při připojení'], ['no ip domain lookup', 'překlepy se nebudou hledat v DNS'], ['service password-encryption', 'zašifruje (slabě) hesla v konfiguraci'], ['security passwords min-length 5', 'minimální délka hesla'], ['line console 0 → password … → login', 'heslo na konzoli'], ['ip domain-name x → crypto key generate rsa', 'klíče pro SSH (škola 1024 bitů, dnes se doporučuje 2048)'], ['line vty 0 15 → login local → transport input ssh', 'jen SSH s uživatelem']] },
     ],
@@ -357,6 +362,8 @@ export const dasServices = [
       ['NVRAM', 'paměť, která přežije vypnutí'],
       ['VTY', 'virtuální linky pro vzdálené připojení'],
       ['hash', 'jednosměrný „otisk“ hesla'],
+      ['ROMMON', 'nouzový režim v ROM'],
+      ['konfigurační registr', 'číslo, které říká, jak router startuje'],
     ],
     pairs: [
       ['enable', 'vstup do privilegovaného režimu'],
@@ -385,6 +392,9 @@ export const dasServices = [
       mc('Co nastavíš pod line vty 0 4?', ['Vzdálený přístup (SSH/Telnet)', 'Konzolový port', 'VLAN', 'Směrovací protokol'], 'VTY = vzdálený přístup; konzole je line console 0.'),
       mc('Jakou klávesovou zkratkou přerušíš v IOS běžící příkaz?', ['Ctrl+Shift+6', 'Ctrl+Alt+Del', 'Alt+F4', 'Ctrl+S'], 'Ctrl+Shift+6 zastaví třeba zdlouhavý ping nebo hledání v DNS.'),
       mc('Který příkaz zabrání, aby router překlep hledal jako doménové jméno?', ['no ip domain lookup', 'no shutdown', 'ip domain-name', 'no switchport'], 'no ip domain lookup vypne hledání v DNS.'),
+      mc('Na jakou hodnotu změníš konfigurační registr při obnově hesla?', ['0x2142', '0x2102', '0x0000', '0xFFFF'], 'Router pak ignoruje startup-config; běžná hodnota je 0x2102.'),
+      mc('Ve které paměti je uložený samotný IOS?', ['Ve Flash', 'V NVRAM', 'V RAM', 'V ROM'], 'ROM má jen zavaděč a ROMMON.'),
+      mc('Kam se konfigurace běžně zálohuje mimo router?', ['Na TFTP server', 'Do ROM', 'Do MAC tabulky', 'Na DHCP server'], 'copy running-config tftp:'),
     ],
   }),
 ];
