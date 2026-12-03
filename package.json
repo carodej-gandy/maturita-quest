@@ -10,7 +10,7 @@
     "dev": "vite",
     "build": "tsc -p tsconfig.json && tsc -p tsconfig.electron.json && vite build",
     "start": "electron .",
-    "test": "node scripts/check.mjs",
+    "test": "node scripts/check.mjs && node scripts/discord-testy.mjs --selftest",
     "icon": "node scripts/make-icon.mjs"
   },
   "engines": {

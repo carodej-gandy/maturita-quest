@@ -3,3 +3,5 @@ dist/
 dist-electron/
 *.log
 .claude/
+.discord-podklady/
+discord-testy.json
