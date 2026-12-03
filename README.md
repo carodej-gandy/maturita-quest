@@ -77,9 +77,16 @@ npm start        # spustit sestavenou appku v Electronu
 - Knihy: seznam z [knihovna.ladislavpokorny.cz/maturita](https://knihovna.ladislavpokorny.cz/maturita); rozbory podle šablony ŠABLONA KE ZPRACOVÁNÍ ČETBY, fakta u méně známých děl porovnaná s [rozbor-dila.cz](https://rozbor-dila.cz/) a českou Wikipedií.
 - Co v těchto zdrojích není (např. Wi-Fi, WAN, historie Ethernetu, tiskárny, autorské právo, OOP, součástky), je napsané ze všeobecných znalostí. Hlavní údaje (čísla, standardy, zákon) byly v listopadu 2026 porovnány s veřejnými zdroji: Wikipedie, dokumentace PostgreSQL a MariaDB, Cisco, autorský zákon na [zakonyprolidi.cz](https://www.zakonyprolidi.cz/cs/2000-121).
 
+## Aktualizace (GitHub Pages)
+
+- Appka (tvoje i spolužáků) si při spuštění načte nejnovější verzi z **https://carodej-gandy.github.io/maturita-quest/** a uloží si ji. Bez internetu běží poslední uložená verze.
+- Nový test nebo oprava: uprav `src/data/…` a spusť **`aktualizovat_spoluzakum.bat`** (testy, build, commit, push). GitHub Actions appku za 1–2 minuty nasadí.
+- Postup, knihy a projekt každého zůstávají jen v jeho počítači (`%APPDATA%\Maturita Quest 2027\`), na web se nic neposílá.
+- Místní build bez webu: spusť appku s proměnnou `MQ_LOCAL=1`.
+
 ## Verze pro spolužáky
 
-Přenosná složka bez instalace: zkopíruj `node_modules\electron\dist` jako novou složku, přejmenuj `electron.exe` na `Maturita Quest 2027.exe`, smaž `resources\default_app.asar` a do `resources\app` dej `dist`, `dist-electron`, `assets` a `package.json` s `"main": "dist-electron/main.cjs"`. Bez uloženého postupu se appka při startu zeptá na knížky a projekt.
+Přenosná složka bez instalace: zkopíruj `node_modules\electron\dist` jako novou složku, přejmenuj `electron.exe` na `Maturita Quest 2027.exe`, smaž `resources\default_app.asar` a do `resources\app` dej `dist`, `dist-electron`, `assets` a `package.json` s `"main": "dist-electron/main.cjs"` a `"remoteUrl"`. Zabalit do ZIPu a poslat, aktualizace pak chodí samy. Bez uloženého postupu se appka při startu zeptá na knížky a projekt.
 
 ## Než půjdeš k maturitě
 

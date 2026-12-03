@@ -10,7 +10,8 @@ let win: BrowserWindow | null = null;
  * Verze pro spolužáky má v package.json "remoteUrl" (GitHub Pages). Appka pak při startu načte
  * nejnovější verzi z webu a uloží si ji pro offline; bez internetu použije uloženou, jinak tu přibalenou.
  */
-const REMOTE: string | undefined = JSON.parse(readFileSync(path.join(__dirname, '..', 'package.json'), 'utf8')).remoteUrl;
+// MQ_LOCAL=1 spustí místní build (při úpravách před pushem).
+const REMOTE: string | undefined = process.env.MQ_LOCAL ? undefined : JSON.parse(readFileSync(path.join(__dirname, '..', 'package.json'), 'utf8')).remoteUrl;
 const cacheDir = () => path.join(app.getPath('userData'), 'web-cache');
 
 /** K uloženým datům smí jen naše stránka: přibalená/offline kopie (file://) nebo web z remoteUrl. */
