@@ -1,4 +1,4 @@
-import { app, BrowserWindow, dialog, ipcMain, Menu, shell } from 'electron';
+import { app, BrowserWindow, dialog, ipcMain, Menu, shell, type IpcMainInvokeEvent } from 'electron';
 import { existsSync, readFileSync, promises as fs } from 'node:fs';
 import path from 'node:path';
 
@@ -12,6 +12,19 @@ let win: BrowserWindow | null = null;
  */
 const REMOTE: string | undefined = JSON.parse(readFileSync(path.join(__dirname, '..', 'package.json'), 'utf8')).remoteUrl;
 const cacheDir = () => path.join(app.getPath('userData'), 'web-cache');
+
+/** K uloženým datům smí jen naše stránka: přibalená/offline kopie (file://) nebo web z remoteUrl. */
+function trusted(event: IpcMainInvokeEvent): boolean {
+  const url = event.senderFrame?.url ?? '';
+  return url.startsWith('file://') || (!!REMOTE && url.startsWith(REMOTE));
+}
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const handle = (channel: string, fn: (event: IpcMainInvokeEvent, ...args: any[]) => unknown) =>
+  ipcMain.handle(channel, (event, ...args) => {
+    if (!trusted(event)) throw new Error('Nedůvěryhodná stránka nemá přístup k datům');
+    return fn(event, ...args);
+  });
 let writes: Promise<unknown> = Promise.resolve();
 
 function dataFile(name: string): string {
@@ -29,7 +42,7 @@ async function readJson(file: string): Promise<string | null> {
   }
 }
 
-ipcMain.handle('data:load', async (_event, name: string) => {
+handle('data:load', async (_event, name: string) => {
   const file = dataFile(name);
   const main = await readJson(file);
   if (main !== null) return main;
@@ -38,7 +51,7 @@ ipcMain.handle('data:load', async (_event, name: string) => {
   return readJson(`${file}.bak`);
 });
 
-ipcMain.handle('data:save', (_event, name: string, json: string) => {
+handle('data:save', (_event, name: string, json: string) => {
   const file = dataFile(name);
   JSON.parse(json); // nesmysly na disk nepouštíme
   writes = writes
@@ -52,7 +65,7 @@ ipcMain.handle('data:save', (_event, name: string, json: string) => {
   return writes;
 });
 
-ipcMain.handle('file:export', async (_event, defaultName: string, text: string) => {
+handle('file:export', async (_event, defaultName: string, text: string) => {
   const { canceled, filePath } = await dialog.showSaveDialog(win!, {
     defaultPath: path.join(app.getPath('documents'), path.basename(defaultName)),
     filters: [{ name: 'JSON', extensions: ['json'] }],
@@ -62,7 +75,7 @@ ipcMain.handle('file:export', async (_event, defaultName: string, text: string) 
   return filePath;
 });
 
-ipcMain.handle('file:import', async () => {
+handle('file:import', async () => {
   const { canceled, filePaths } = await dialog.showOpenDialog(win!, {
     properties: ['openFile'],
     filters: [{ name: 'JSON', extensions: ['json'] }],
@@ -71,7 +84,7 @@ ipcMain.handle('file:import', async () => {
   return fs.readFile(filePaths[0], 'utf8');
 });
 
-ipcMain.handle('data:folder', async () => {
+handle('data:folder', async () => {
   await fs.mkdir(app.getPath('userData'), { recursive: true });
   await shell.openPath(app.getPath('userData'));
   return app.getPath('userData');
